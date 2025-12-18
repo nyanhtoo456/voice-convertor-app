@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Converter</title>
+    <link rel="stylesheet" href="Css/all.min.css">
+    <link rel="stylesheet" href="Css/bootstrap.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(45deg, rgb(3, 3, 196), rgb(105, 26, 105), rgb(114, 1, 114));
+            background-repeat: no-repeat;
+            text-align: center;
+            padding-block: 300px;
+        }
+
+        .speech {
+            width: fit-content;
+            margin: auto;
+        }
+
+        h1 {
+            color: antiquewhite;
+        }
+
+        span {
+            color: rgb(239, 4, 43);
+            border-bottom: 4px solid rgb(15, 14, 14);
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            padding: 10px;
+            color: black;
+            resize: none;
+        }
+
+        textarea::placeholder {
+            color: rgb(46, 42, 42);
+        }
+
+
+        .btn {
+            width: 80px;
+        }
+
+        .form-select {
+            width: 300px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="speech">
+        <h1>Text To Speech <span>Converter</span></h1>
+        <textarea placeholder="Write anything here..."></textarea>
+        <div class="row">
+            <select class="form-select form-select-sm" aria-label="Small select example"></select>
+            <button type="button" class="btn btn-danger">Listen</button>
+        </div>
+    </div>
+    <script>
+        let speech = new SpeechSynthesisUtterance();
+
+        let voices = [];
+
+        let voiceSelect = document.querySelector("select");
+
+        window.speechSynthesis.onvoiceschanged = () => {
+            voices = window.speechSynthesis.getVoices();
+            speech.voice = voices[0];
+
+            voices.forEach((voice,i) => (voiceSelect.options[i] = new Option(voice.name,i)))
+        }
+
+        voiceSelect.addEventListener("change", () => {
+            speech.voice = voices[voiceSelect.value];
+        })
+
+        document.querySelector("button").addEventListener("click", () => {
+            speech.text = document.querySelector("textarea").value;
+            window.speechSynthesis.speak(speech);
+        })
+    </script>
+</body>
+</html>
